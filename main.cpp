@@ -189,6 +189,11 @@ void spausdintiKrepseli(const vector<meniuPatiekalas>& meniuSarasas, const vecto
         cout << " Krepselis tuscias" << endl;
     }
     else {
-        cout << left << setw(52) << "\n Suma be PVM" << right << setw(7) << suma << " EUR" << endl;
+        double PVM = suma * 0.21;
+
+        cout << endl
+             << left << setw(52) << " Suma be PVM" << right << setw(7) << suma << " EUR" << endl
+             << left << setw(52) << " Mokesciai (21%)" << right << setw(7) << PVM << " EUR" << endl
+             << left << setw(52) << " Galutine suma" << right << setw(7) << suma + PVM << " EUR" << endl;
     }
 }
