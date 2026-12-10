@@ -89,7 +89,7 @@ vector<meniuPatiekalas> meniuSarasas;
             patiekaloKiekis[idx] = kiekis;
         }
     }
-
+printCheck(meniuSarasas, patiekaloKiekis);
     return 0;
 }
 //*********************   DUOMENŲ NUSKAITYMAS IŠ FAILO   ****************************
@@ -131,3 +131,39 @@ void showMenu(const vector<meniuPatiekalas>& meniuSarasas) {
     cout << "\n Noredami baigti uzsakyma paspauskite: 0" << endl;
 }
 
+//*********************   SĄSKAITOS SPAUSDINIMAS   ****************************
+void printCheck(const vector<meniuPatiekalas>& meniuSarasas, const vector<int>& patiekaloKiekis) {
+    ofstream cekis("cekis.txt");
+    //Be PVM
+    double tarpineSuma = 0.0;
+
+    cout << fixed << setprecision(2);
+    cekis << fixed << setprecision(2);
+
+    cout << "Aciu, kad apsipirkote musu restorane \"Darbininko Pietus\" \n" << endl;
+    cekis << "Aciu, kad apsipirkote musu restorane \"Darbininko Pietus\" \n" << endl;
+
+    for (int i = 0; i < meniuSarasas.size(); i++) {
+        if (patiekaloKiekis[i] > 0) {
+            double eilutesSuma = patiekaloKiekis[i] * meniuSarasas[i].patiekaloKaina;
+            tarpineSuma += eilutesSuma;
+
+            cout << left << setw(3) << patiekaloKiekis[i] << " " << left << setw(48) << meniuSarasas[i].patiekaloPavadinimas << right << setw(7) << eilutesSuma << " EUR " << endl;
+            cekis << left << setw(3) << patiekaloKiekis[i] << " " << left << setw(48) << meniuSarasas[i].patiekaloPavadinimas << right << setw(7) << eilutesSuma << " EUR " << endl;
+        }
+    }
+    double PVM = tarpineSuma * 0.21;
+    double galutineSuma = tarpineSuma + PVM;
+
+    cout << endl
+             << left << setw(52) << "Tarpine suma" << right << setw(7) << tarpineSuma << " EUR" << endl
+             << left << setw(52) << "Mokesciai (21%)" << right << setw(7) << PVM << " EUR" << endl
+             << left << setw(52) << "Galutine suma" << right << setw(7) << galutineSuma << " EUR" << endl;
+
+    cekis << endl
+          << left << setw(52) << "Tarpine suma" << right << setw(7) << tarpineSuma << " EUR" << endl
+          << left << setw(52) << "Mokesciai (21%)" << right << setw(7) << PVM << " EUR" << endl
+          << left << setw(52) << "Galutine suma" << right << setw(7) << galutineSuma << " EUR" << endl;
+
+    cekis.close();
+}
