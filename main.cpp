@@ -14,6 +14,7 @@ void getData(vector<meniuPatiekalas>& meniuSarasas);
 void showMenu(const vector<meniuPatiekalas>& meniuSarasas); //const apsaugo nuo netyčinio pakeitimo
 //spausdinti čekį
 void printCheck(const vector<meniuPatiekalas>& meniuSarasas, const vector<int>& patiekaloKiekis);
+void spausdintiKrepseli(const vector<meniuPatiekalas>& meniuSarasas, const vector<int>& patiekaloKiekis);
 
 //*********************   MAIN FUNKCIJA   ****************************
 
@@ -34,6 +35,7 @@ vector<meniuPatiekalas> meniuSarasas;
         //vis atspausdina meniu
         cout << "\n Patiekalu kiekis: " << meniuSarasas.size() << endl;
         showMenu(meniuSarasas);
+        spausdintiKrepseli(meniuSarasas, patiekaloKiekis);
 
         cout << "\n Pasirinkite patiekala nuo 1 iki " << meniuSarasas.size() << ": " << endl;
         cout << " Ivesti cia -----> ";
@@ -166,4 +168,27 @@ void printCheck(const vector<meniuPatiekalas>& meniuSarasas, const vector<int>& 
           << left << setw(52) << "Galutine suma" << right << setw(7) << galutineSuma << " EUR" << endl;
 
     cekis.close();
+}
+//*********************   KREPŠELIO SPAUSDINIMAS   ****************************
+void spausdintiKrepseli(const vector<meniuPatiekalas>& meniuSarasas, const vector<int>& patiekaloKiekis) {
+    double suma = 0.0;
+
+    cout << "\n ----------------- Jusu krepselis -----------------" << endl;
+
+    for (int i = 0; i < meniuSarasas.size(); i++) {
+        if (patiekaloKiekis[i] > 0) {
+            double eilutesSuma = patiekaloKiekis[i] * meniuSarasas[i].patiekaloKaina;
+            suma += eilutesSuma;
+
+            cout << left << setw(3) << patiekaloKiekis[i] << " " << setw(48) << meniuSarasas[i].patiekaloPavadinimas
+                 << right << setw(7) << eilutesSuma << " EUR" << endl;
+        }
+    }
+
+    if (suma == 0) {
+        cout << " Krepselis tuscias" << endl;
+    }
+    else {
+        cout << left << setw(52) << "\n Suma be PVM" << right << setw(7) << suma << " EUR" << endl;
+    }
 }
